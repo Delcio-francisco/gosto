@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gosto Único — Restaurante, Bar & Pastelaria · Morro Bento, Luanda</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Montserrat:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black:     #080808;
+    --black-mid: #101010;
+    --black-card:#141414;
+    --gold:      #D4820A;
+    --gold-l:    #F0A030;
+    --gold-ll:   #FFD580;
+    --gold-dim:  rgba(212,130,10,.10);
+    --red:       #8B1A1A;
+    --white:     #F7F8FA;
+    --grey:      rgba(255,255,255,.45);
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CURSOR */
+  .cursor      { position:fixed; width:8px; height:8px; background:var(--gold); border-radius:50%; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); transition:width .3s,height .3s; }
+  .cursor-ring { position:fixed; width:30px; height:30px; border:1px solid rgba(212,130,10,.4); border-radius:50%; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); transition:width .3s,height .3s; }
+
+  /* NAV */
+  nav {
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    padding:20px 48px;
+    display:flex; align-items:center; justify-content:space-between;
+    transition:background .4s, padding .4s;
+  }
+  nav.scrolled {
+    background:rgba(8,8,8,.97);
+    border-bottom:1px solid rgba(212,130,10,.12);
+    padding:14px 48px;
+  }
+  .nav-logo-script { font-family:'Great Vibes',cursive; font-size:13px; color:var(--gold); line-height:1; }
+  .nav-logo-main   { font-family:'Playfair Display',serif; font-size:15px; font-weight:900; color:var(--white); letter-spacing:3px; text-transform:uppercase; }
+  .nav-links { display:flex; gap:32px; list-style:none; }
+  .nav-links a { font-size:10px; color:rgba(255,255,255,.45); text-decoration:none; letter-spacing:2px; text-transform:uppercase; transition:color .3s; font-weight:500; cursor:none; }
+  .nav-links a:hover { color:var(--gold); }
+  .nav-cta { background:var(--gold); color:var(--black); font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:11px 24px; text-decoration:none; transition:background .3s,transform .3s; cursor:none; }
+  .nav-cta:hover { background:var(--gold-l); transform:translateY(-1px); }
+
+  /* ─── HERO ─── */
+  .hero { position:relative; min-height:100vh; display:flex; align-items:center; overflow:hidden; }
+
+  .hero-bg {
+    position:absolute; inset:0;
+    background-image: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1800&q=85');
+    background-size:cover; background-position:center 30%;
+    transform:scale(1.06);
+    animation:slowZoom 14s ease-out forwards;
+  }
+  @keyframes slowZoom { to { transform:scale(1); } }
+
+  .hero-overlay {
+    position:absolute; inset:0;
+    background:
+      linear-gradient(to right, rgba(8,8,8,.96) 38%, rgba(8,8,8,.35) 100%),
+      linear-gradient(to top,   rgba(8,8,8,.85) 0%,  transparent 55%);
+  }
+
+  .hero-grain {
+    position:absolute; inset:0; opacity:.035;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Linha vertical dourada decorativa */
+  .hero-accent-line {
+    position:absolute; left:42px; top:80px; bottom:80px;
+    width:1px;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    z-index:2;
+  }
+
+  .hero-content { position:relative; z-index:2; padding:0 64px; max-width:700px; padding-top:90px; }
+
+  .hero-script { font-family:'Great Vibes',cursive; font-size:34px; color:var(--gold); display:block; margin-bottom:10px; opacity:0; animation:fadeUp .8s .3s forwards; }
+
+  .hero-title {
+    font-family:'Playfair Display',serif;
+    font-size: clamp(58px,7.5vw,100px);
+    line-height:.86; font-weight:900; letter-spacing:-.02em;
+    text-transform:uppercase;
+    opacity:0; animation:fadeUp .9s .5s forwards;
+  }
+  .hero-title em { color:var(--gold); font-style:italic; font-weight:400; display:block; font-size:.68em; letter-spacing:.02em; text-transform:none; }
+
+  .hero-divider { width:64px; height:1.5px; background:var(--gold); margin:26px 0; opacity:0; animation:fadeUp .7s .7s forwards; }
+
+  .hero-sub { font-size:12.5px; color:var(--grey); line-height:2.1; font-weight:300; max-width:400px; opacity:0; animation:fadeUp .8s .8s forwards; }
+  .hero-sub strong { color:var(--white); font-weight:500; }
+
+  .hero-tags { display:flex; gap:8px; margin-top:22px; flex-wrap:wrap; opacity:0; animation:fadeUp .7s .9s forwards; }
+  .hero-tag { border:1px solid rgba(212,130,10,.3); padding:6px 16px; font-size:9px; color:var(--gold); letter-spacing:2px; text-transform:uppercase; font-weight:600; }
+
+  .hero-actions { display:flex; gap:14px; margin-top:34px; flex-wrap:wrap; opacity:0; animation:fadeUp .8s 1s forwards; }
+
+  .btn-gold { background:var(--gold); color:var(--black); font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:16px 34px; text-decoration:none; display:inline-flex; align-items:center; gap:10px; transition:background .3s,transform .3s; cursor:none; }
+  .btn-gold:hover { background:var(--gold-l); transform:translateY(-2px); }
+
+  .btn-outline { border:1px solid rgba(212,130,10,.3); color:var(--gold); font-size:11px; letter-spacing:2px; text-transform:uppercase; padding:16px 34px; text-decoration:none; transition:all .3s; cursor:none; }
+  .btn-outline:hover { border-color:var(--gold); background:var(--gold-dim); }
+
+  .hero-info {
+    position:absolute; bottom:44px; left:48px; right:48px; z-index:2;
+    display:flex; gap:48px;
+    border-top:1px solid rgba(212,130,10,.1); padding-top:22px;
+    opacity:0; animation:fadeUp .8s 1.2s forwards;
+  }
+  .info-item { display:flex; align-items:center; gap:14px; }
+  .info-icon { color:var(--gold); font-size:16px; }
+  .info-text { font-size:10px; color:rgba(255,255,255,.35); letter-spacing:1px; line-height:1.6; }
+  .info-text strong { color:var(--white); display:block; font-weight:500; }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(32px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ─── PRATO DO DIA TICKER ─── */
+  .ticker {
+    background: var(--gold);
+    overflow:hidden; padding:12px 0;
+    position:relative; z-index:3;
+  }
+  .ticker-inner {
+    display:flex; gap:0;
+    animation:ticker 28s linear infinite;
+    white-space:nowrap;
+  }
+  .ticker-item {
+    font-family:'Playfair Display',serif;
+    font-size:13px; font-weight:700;
+    color:var(--black); letter-spacing:2px;
+    text-transform:uppercase; padding:0 40px;
+    display:inline-flex; align-items:center; gap:16px;
+  }
+  .ticker-dot { width:5px; height:5px; background:var(--black); border-radius:50%; opacity:.4; }
+  @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  /* ─── SECÇÕES ─── */
+  section { padding:100px 48px; }
+
+  .eyebrow { font-family:'Great Vibes',cursive; font-size:24px; color:var(--gold); display:block; margin-bottom:10px; }
+  .gold-line { width:52px; height:1.5px; background:var(--gold); margin:22px 0; }
+
+  .section-title {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(34px,4vw,54px); font-weight:900;
+    line-height:.9; letter-spacing:-.01em; text-transform:uppercase;
+  }
+  .section-title em { color:var(--gold); font-style:italic; font-weight:400; text-transform:none; }
+
+  /* ─── SOBRE ─── */
+  .sobre { background:var(--black-mid); display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+
+  .sobre-img-wrap { position:relative; }
+  .sobre-img { width:100%; aspect-ratio:3/4; object-fit:cover; filter:brightness(.82) contrast(1.1) saturate(1.15); }
+
+  .sobre-accent {
+    position:absolute; bottom:-20px; right:-20px;
+    width:130px; height:130px;
+    border:2px solid var(--gold);
+    background:var(--black);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  }
+  .accent-num { font-family:'Playfair Display',serif; font-size:40px; font-weight:900; color:var(--gold); line-height:1; }
+  .accent-label { font-size:8px; color:rgba(255,255,255,.35); letter-spacing:2px; text-transform:uppercase; text-align:center; line-height:1.5; }
+
+  .sobre-text { font-size:13px; color:var(--grey); line-height:2.1; font-weight:300; }
+  .sobre-text strong { color:var(--white); font-weight:500; }
+
+  .sobre-stats { display:flex; gap:32px; margin-top:32px; }
+  .stat { border-left:2px solid var(--gold); padding-left:16px; }
+  .stat-num { font-family:'Playfair Display',serif; font-size:28px; font-weight:900; color:var(--gold); }
+  .stat-label { font-size:9px; color:rgba(255,255,255,.35); letter-spacing:2px; text-transform:uppercase; margin-top:2px; }
+
+  /* ─── MENU ─── */
+  .menu { background:var(--black); }
+  .menu-header { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:end; margin-bottom:64px; }
+  .menu-intro { font-size:12px; color:var(--grey); line-height:2.1; font-weight:300; }
+
+  .menu-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; }
+
+  .menu-card { position:relative; overflow:hidden; aspect-ratio:3/4; cursor:none; }
+  .menu-card-img { width:100%; height:100%; object-fit:cover; transform:scale(1.06); transition:transform .7s ease,filter .5s; filter:brightness(.65) saturate(1.2); }
+  .menu-card:hover .menu-card-img { transform:scale(1); filter:brightness(.45) saturate(1.4); }
+  .menu-card-overlay { position:absolute; inset:0; background:linear-gradient(to top, rgba(8,8,8,.98) 0%, rgba(8,8,8,.2) 55%, transparent 100%); }
+
+  .menu-card-badge {
+    position:absolute; top:16px; right:16px;
+    background:var(--gold); color:var(--black);
+    font-size:8px; font-weight:700; letter-spacing:2px;
+    text-transform:uppercase; padding:4px 10px;
+  }
+
+  .menu-card-content { position:absolute; bottom:0; left:0; right:0; padding:28px 22px; }
+  .menu-card-script { font-family:'Great Vibes',cursive; font-size:18px; color:var(--gold); display:block; margin-bottom:2px; }
+  .menu-card-title { font-family:'Playfair Display',serif; font-size:20px; font-weight:700; color:var(--white); line-height:1.1; text-transform:uppercase; letter-spacing:.04em; }
+  .menu-card-price { font-family:'Playfair Display',serif; font-size:22px; font-weight:900; color:var(--gold); margin-top:8px; display:block; }
+  .menu-card-desc { font-size:10px; color:rgba(255,255,255,.45); margin-top:6px; line-height:1.6; opacity:0; transform:translateY(10px); transition:all .45s; }
+  .menu-card:hover .menu-card-desc { opacity:1; transform:translateY(0); }
+
+  /* ─── SHISHA ─── */
+  .shisha {
+    background: var(--black-mid);
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:0; min-height:500px;
+  }
+  .shisha-visual {
+    position:relative; overflow:hidden;
+  }
+  .shisha-visual-img {
+    width:100%; height:100%; object-fit:cover;
+    filter:brightness(.5) saturate(1.3);
+    transition:filter .5s;
+  }
+  .shisha-visual:hover .shisha-visual-img { filter:brightness(.65) saturate(1.4); }
+  .shisha-visual-overlay {
+    position:absolute; inset:0;
+    background:linear-gradient(to right, transparent 60%, var(--black-mid));
+  }
+  .shisha-content {
+    padding:80px 60px;
+    display:flex; flex-direction:column; justify-content:center;
+    position:relative;
+  }
+  .shisha-content::before {
+    content:'';
+    position:absolute; top:0; left:0; bottom:0; width:1px;
+    background:linear-gradient(to bottom, transparent, var(--gold), transparent);
+  }
+  .shisha-tag {
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:9px; font-weight:700; color:var(--gold);
+    letter-spacing:3px; text-transform:uppercase;
+    margin-bottom:20px;
+  }
+  .shisha-tag::before { content:''; width:24px; height:1px; background:var(--gold); }
+
+  .shisha-items { display:flex; flex-direction:column; gap:16px; margin-top:32px; }
+  .shisha-item {
+    display:flex; align-items:center; gap:16px;
+    padding:14px 20px;
+    background:rgba(212,130,10,.04);
+    border:1px solid rgba(212,130,10,.1);
+    border-left:2px solid var(--gold);
+    transition:background .3s;
+  }
+  .shisha-item:hover { background:rgba(212,130,10,.08); }
+  .shisha-item-icon { font-size:22px; }
+  .shisha-item-text { }
+  .shisha-item-name { font-family:'Playfair Display',serif; font-size:15px; font-weight:700; color:var(--white); }
+  .shisha-item-sub { font-size:10px; color:var(--grey); letter-spacing:1px; margin-top:2px; }
+
+  .shisha-horario {
+    margin-top:28px; padding:16px 20px;
+    background:var(--gold-dim);
+    border:1px solid rgba(212,130,10,.2);
+    display:flex; align-items:center; gap:12px;
+  }
+  .shisha-horario-icon { font-size:20px; color:var(--gold); }
+  .shisha-horario-text { font-size:11px; color:var(--grey); }
+  .shisha-horario-text strong { color:var(--gold); display:block; font-size:13px; }
+
+  /* ─── EVENTOS ─── */
+  .eventos { background:var(--black); }
+  .eventos-grid { display:grid; grid-template-columns:1fr 1fr; gap:2px; margin-top:56px; }
+
+  .evento-card {
+    position:relative; overflow:hidden;
+    min-height:340px;
+    display:flex; align-items:flex-end;
+    cursor:none;
+  }
+  .evento-bg {
+    position:absolute; inset:0;
+    background-size:cover; background-position:center;
+    filter:brightness(.45) saturate(1.3);
+    transition:filter .5s, transform .6s;
+    transform:scale(1.04);
+  }
+  .evento-card:hover .evento-bg { filter:brightness(.3) saturate(1.5); transform:scale(1); }
+
+  .evento-overlay { position:absolute; inset:0; background:linear-gradient(to top, rgba(8,8,8,.95) 0%, transparent 60%); }
+
+  .evento-content { position:relative; z-index:2; padding:32px 28px; width:100%; }
+  .evento-data { font-size:9px; font-weight:700; color:var(--gold); letter-spacing:3px; text-transform:uppercase; margin-bottom:8px; }
+  .evento-title { font-family:'Playfair Display',serif; font-size:26px; font-weight:900; color:var(--white); text-transform:uppercase; line-height:1.1; }
+  .evento-sub { font-size:11px; color:var(--grey); margin-top:8px; line-height:1.6; }
+  .evento-price {
+    display:inline-flex; align-items:center; gap:8px;
+    margin-top:16px; background:var(--gold); color:var(--black);
+    font-size:12px; font-weight:700; padding:8px 18px;
+    font-family:'Playfair Display',serif; letter-spacing:1px;
+  }
+
+  /* ─── ESPAÇOS ─── */
+  .espacos { background:var(--black-mid); }
+  .espacos-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; margin-top:56px; }
+
+  .espaco-card {
+    background:var(--black-card); padding:44px 34px;
+    border-bottom:2px solid transparent;
+    transition:border-color .4s, background .4s;
+    position:relative; overflow:hidden;
+  }
+  .espaco-card::after { content:''; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); opacity:0; transition:opacity .4s; }
+  .espaco-card:hover { border-color:var(--gold); background:rgba(212,130,10,.025); }
+  .espaco-card:hover::after { opacity:1; }
+
+  .espaco-num { font-family:'Playfair Display',serif; font-size:72px; font-weight:900; color:rgba(212,130,10,.05); line-height:1; position:absolute; top:12px; right:18px; }
+  .espaco-icon { font-size:30px; margin-bottom:22px; }
+  .espaco-title { font-family:'Playfair Display',serif; font-size:22px; font-weight:700; margin-bottom:14px; text-transform:uppercase; letter-spacing:.04em; }
+  .espaco-desc { font-size:12px; color:var(--grey); line-height:2; font-weight:300; }
+  .espaco-cta { display:inline-flex; align-items:center; gap:8px; margin-top:22px; font-size:10px; color:var(--gold); letter-spacing:2px; text-transform:uppercase; text-decoration:none; transition:gap .3s; cursor:none; }
+  .espaco-cta:hover { gap:16px; }
+
+  /* ─── HORÁRIO ─── */
+  .horario { background:var(--black); display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+
+  .horario-img { width:100%; aspect-ratio:4/3; object-fit:cover; filter:brightness(.55) saturate(1.3) contrast(1.1); }
+  .horario-badge { position:absolute; top:-18px; left:-18px; background:var(--gold); color:var(--black); padding:22px 26px; }
+  .badge-open { font-size:9px; letter-spacing:3px; text-transform:uppercase; font-weight:700; margin-bottom:4px; }
+  .badge-hours { font-family:'Playfair Display',serif; font-size:24px; font-weight:900; line-height:1; }
+
+  .horario-list { display:flex; flex-direction:column; gap:4px; margin-top:36px; }
+  .horario-item { display:flex; justify-content:space-between; align-items:center; padding:16px 0; border-bottom:1px solid rgba(255,255,255,.04); }
+  .horario-day { font-size:11px; color:var(--grey); letter-spacing:1.5px; text-transform:uppercase; font-weight:500; }
+  .horario-time { font-family:'Playfair Display',serif; font-size:18px; color:var(--gold); font-weight:700; }
+
+  /* ─── CTA ─── */
+  .cta-section {
+    background: radial-gradient(ellipse 700px 500px at 50% 50%, rgba(212,130,10,.07) 0%, transparent 65%), var(--black-mid);
+    text-align:center; padding:130px 48px;
+  }
+  .cta-content { max-width:560px; margin:0 auto; }
+  .cta-script { font-family:'Great Vibes',cursive; font-size:38px; color:var(--gold); display:block; margin-bottom:8px; }
+  .cta-title { font-family:'Playfair Display',serif; font-size:clamp(40px,5vw,64px); font-weight:900; line-height:.88; text-transform:uppercase; letter-spacing:-.01em; margin-bottom:22px; }
+  .cta-title em { color:var(--gold); font-style:italic; font-weight:400; text-transform:none; }
+  .cta-sub { font-size:12px; color:var(--grey); line-height:2.1; margin-bottom:44px; font-weight:300; }
+
+  .btn-whatsapp {
+    background:#25D366; color:#000;
+    font-size:12px; font-weight:700; letter-spacing:2px; text-transform:uppercase;
+    padding:18px 44px; text-decoration:none;
+    display:inline-flex; align-items:center; gap:12px;
+    transition:background .3s, transform .3s;
+    animation:breathe 3s ease-in-out infinite; cursor:none;
+  }
+  @keyframes breathe { 0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.3)} 50%{box-shadow:0 0 0 18px rgba(37,211,102,0)} }
+  .btn-whatsapp:hover { background:#1fb359; transform:translateY(-3px); }
+
+  .cta-note { font-size:9px; color:rgba(255,255,255,.18); letter-spacing:2px; margin-top:22px; text-transform:uppercase; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background:var(--black);
+    border-top:1px solid rgba(212,130,10,.08);
+    padding:52px 48px;
+    display:grid; grid-template-columns:2fr 1fr 1fr; gap:48px;
+  }
+  .footer-logo-script { font-family:'Great Vibes',cursive; font-size:18px; color:var(--gold); }
+  .footer-logo-main { font-family:'Playfair Display',serif; font-size:20px; font-weight:900; letter-spacing:3px; text-transform:uppercase; margin-bottom:14px; }
+  .footer-tagline { font-size:11px; color:rgba(255,255,255,.25); font-style:italic; font-family:'Playfair Display',serif; max-width:220px; line-height:1.7; }
+  .footer-col-title { font-size:9px; color:var(--gold); letter-spacing:3px; text-transform:uppercase; margin-bottom:22px; font-weight:600; }
+  .footer-links { list-style:none; display:flex; flex-direction:column; gap:12px; }
+  .footer-links a { font-size:11px; color:rgba(255,255,255,.28); text-decoration:none; transition:color .3s; cursor:none; }
+  .footer-links a:hover { color:var(--gold); }
+  .footer-contact { display:flex; flex-direction:column; gap:12px; }
+  .contact-item { font-size:11px; color:rgba(255,255,255,.28); display:flex; gap:12px; line-height:1.6; align-items:flex-start; }
+  .contact-item span:first-child { color:var(--gold); flex-shrink:0; }
+  .footer-bottom { grid-column:1/-1; border-top:1px solid rgba(255,255,255,.04); padding-top:26px; display:flex; justify-content:space-between; align-items:center; }
+  .footer-copy { font-size:10px; color:rgba(255,255,255,.12); letter-spacing:1px; }
+  .footer-da { font-size:9px; color:rgba(212,130,10,.3); letter-spacing:2px; }
+  .footer-da a { color:var(--gold); text-decoration:none; }
+
+  /* REVEAL */
+  .reveal { opacity:0; transform:translateY(40px); transition:opacity .8s ease,transform .8s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+
+  /* MOBILE */
+  @media(max-width:768px){
+    nav { padding:16px 20px; }
+    .nav-links { display:none; }
+    section { padding:64px 20px; }
+    .hero-content { padding:0 20px; padding-top:100px; }
+    .hero-accent-line { display:none; }
+    .hero-info { left:20px; right:20px; gap:16px; flex-wrap:wrap; bottom:24px; }
+    .sobre,.horario { grid-template-columns:1fr; gap:40px; }
+    .menu-header { grid-template-columns:1fr; gap:24px; }
+    .menu-grid { grid-template-columns:1fr; }
+    .shisha { grid-template-columns:1fr; }
+    .shisha-visual { height:280px; }
+    .shisha-content { padding:40px 24px; }
+    .eventos-grid,.espacos-grid { grid-template-columns:1fr; }
+    footer { grid-template-columns:1fr; gap:32px; padding:32px 20px; }
+    .footer-bottom { flex-direction:column; gap:12px; text-align:center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="ring"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <div class="nav-logo-script">Bem-vindo ao</div>
+    <div class="nav-logo-main">Gosto Único</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#shisha">Shisha</a></li>
+    <li><a href="#espacos">Espaços</a></li>
+    <li><a href="#reserva">Reserva</a></li>
+  </ul>
+  <a href="https://wa.me/244932010625?text=Olá%2C%20gostaria%20de%20fazer%20uma%20reserva%20no%20Gosto%20Único." class="nav-cta" target="_blank">Reservar Mesa</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-accent-line"></div>
+
+  <div class="hero-content">
+    <span class="hero-script">Todos os sabores num único lugar</span>
+    <h1 class="hero-title">
+      Gosto
+      <em>Único.</em>
+    </h1>
+    <div class="hero-divider"></div>
+    <p class="hero-sub">
+      Restaurante, Bar & Pastelaria em Morro Bento.<br>
+      Do <strong>Prato do Dia</strong> ao <strong>Buffet com Música ao Vivo</strong> —<br>
+      uma experiência gastronómica completa.
+    </p>
+    <div class="hero-tags">
+      <div class="hero-tag">🍽 Restaurante</div>
+      <div class="hero-tag">💨 Shisha</div>
+      <div class="hero-tag">🎵 Buffet ao Vivo</div>
+      <div class="hero-tag">🥐 Pastelaria</div>
+    </div>
+    <div class="hero-actions">
+      <a href="https://wa.me/244932010625?text=Olá%2C%20gostaria%20de%20fazer%20uma%20reserva." class="btn-gold" target="_blank">📲 Reservar Mesa</a>
+      <a href="#menu" class="btn-outline">Ver Menu</a>
+    </div>
+  </div>
+
+  <div class="hero-info">
+    <div class="info-item">
+      <div class="info-icon">🕐</div>
+      <div class="info-text"><strong>Seg — Dom</strong>08h às 23h</div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">📍</div>
+      <div class="info-text"><strong>Morro Bento</strong>Rua da Unimetro, Luanda</div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">📞</div>
+      <div class="info-text"><strong>Reservas</strong>+244 932 010 625</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">Prato do Dia <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Bifana com Arroz Frito <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Feijoada Brasileira <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Yakissoba <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Petiscos Grátis <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Buffet & Música ao Vivo <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Shisha de Segunda a Domingo <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Prato do Dia <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Bifana com Arroz Frito <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Feijoada Brasileira <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Yakissoba <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Petiscos Grátis <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Buffet & Música ao Vivo <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Shisha de Segunda a Domingo <span class="ticker-dot"></span></span>
+  </div>
+</div>
+
+<!-- SOBRE -->
+<section class="sobre reveal" id="sobre">
+  <div class="reveal">
+    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80" alt="Ambiente Gosto Único" class="sobre-img">
+    <div class="sobre-accent">
+      <div class="accent-num">3</div>
+      <div class="accent-label">espaços<br>num só lugar</div>
+    </div>
+  </div>
+  <div class="reveal">
+    <span class="eyebrow">A nossa história</span>
+    <h2 class="section-title">Mais que um<br>restaurante.<br><em>Uma experiência.</em></h2>
+    <div class="gold-line"></div>
+    <p class="sobre-text">
+      O <strong>Gosto Único</strong> nasceu da paixão por reunir pessoas à volta de uma boa mesa.<br><br>
+      Em Morro Bento, criámos um espaço onde a gastronomia encontra o convívio — um restaurante elegante, um bar descontraído, pastelaria irresistível e Shisha de segunda a domingo.<br><br>
+      <strong>Porque o bom gosto não tem limites.</strong>
+    </p>
+    <div class="sobre-stats">
+      <div class="stat">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Espaços</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">7</div>
+        <div class="stat-label">Dias por semana</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">4K</div>
+        <div class="stat-label">Preço médio (Kz)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu reveal" id="menu">
+  <div class="menu-header">
+    <div>
+      <span class="eyebrow">Os nossos pratos</span>
+      <h2 class="section-title">Sabores que<br><em>ficam na memória.</em></h2>
+    </div>
+    <p class="menu-intro">Da cozinha angolana aos sabores internacionais.<br>Ingredientes frescos, preparados com técnica e paixão — todos os dias.<br><br>Prato do Dia a partir de <strong style="color:var(--gold)">4.000 Kz.</strong></p>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&q=80" alt="Pratos Principais" class="menu-card-img">
+      <div class="menu-card-overlay"></div>
+      <div class="menu-card-badge">Prato do Dia</div>
+      <div class="menu-card-content">
+        <span class="menu-card-script">Especialidade</span>
+        <div class="menu-card-title">Pratos Principais</div>
+        <span class="menu-card-price">4.000 Kz</span>
+        <div class="menu-card-desc">Feijoada Brasileira, Yakissoba, Bifana com Arroz Frito e muito mais.</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&q=80" alt="Petiscos" class="menu-card-img">
+      <div class="menu-card-overlay"></div>
+      <div class="menu-card-badge">Novidade</div>
+      <div class="menu-card-content">
+        <span class="menu-card-script">Para partilhar</span>
+        <div class="menu-card-title">Petiscos</div>
+        <span class="menu-card-price">Grátis *</span>
+        <div class="menu-card-desc">Petisco Grátis em momentos especiais. Consulte condições.</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&q=80" alt="Pastelaria" class="menu-card-img">
+      <div class="menu-card-overlay"></div>
+      <div class="menu-card-content">
+        <span class="menu-card-script">Doce tentação</span>
+        <div class="menu-card-title">Pastelaria & Café</div>
+        <div class="menu-card-desc">Bolos frescos, sobremesas e pequenos-almoços irresistíveis.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHISHA -->
+<section class="shisha reveal" id="shisha">
+  <div class="shisha-visual">
+    <img src="shisha.png" alt="Shisha Gosto Único" class="shisha-visual-img">
+    <div class="shisha-visual-overlay"></div>
+  </div>
+  <div class="shisha-content">
+    <div class="shisha-tag">Experiência Premium</div>
+    <span class="eyebrow">Shisha</span>
+    <h2 class="section-title">O prazer de<br><em>relaxar.</em></h2>
+    <div class="gold-line"></div>
+    <p style="font-size:12px;color:var(--grey);line-height:2.1;font-weight:300">
+      O melhor Shisha de Morro Bento — disponível todos os dias da semana. Sabores variados, ambiente perfeito para conviver.
+    </p>
+    <div class="shisha-items">
+      <div class="shisha-item">
+        <div class="shisha-item-icon">💨</div>
+        <div class="shisha-item-text">
+          <div class="shisha-item-name">Shisha Premium</div>
+          <div class="shisha-item-sub">Sabores variados · Disponível todos os dias</div>
+        </div>
+      </div>
+      <div class="shisha-item">
+        <div class="shisha-item-icon">🌿</div>
+        <div class="shisha-item-text">
+          <div class="shisha-item-name">Ambiente Exclusivo</div>
+          <div class="shisha-item-sub">Espaço confortável · Música ambiente</div>
+        </div>
+      </div>
+    </div>
+    <div class="shisha-horario">
+      <div class="shisha-horario-icon">🕐</div>
+      <div class="shisha-horario-text">
+        <strong>De Segunda a Domingo</strong>
+        Disponível durante todo o horário de funcionamento
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTOS -->
+<section class="eventos reveal" id="eventos">
+  <span class="eyebrow">Eventos especiais</span>
+  <h2 class="section-title">Momentos que<br><em>não se esquecem.</em></h2>
+  <div class="eventos-grid">
+    <div class="evento-card">
+      <div class="evento-bg" style="background-image:url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80')"></div>
+      <div class="evento-overlay"></div>
+      <div class="evento-content">
+        <div class="evento-data">🎵 Todos os Sábados</div>
+        <div class="evento-title">Buffet &<br>Música ao Vivo</div>
+        <div class="evento-sub">Das 12h às 23h · Música ao vivo das 18h às 23h</div>
+        <div class="evento-price">15.000 Kz / pax</div>
+      </div>
+    </div>
+    <div class="evento-card">
+      <div class="evento-bg" style="background-image:url('https://images.unsplash.com/photo-1559329007-40df8a9345d8?w=800&q=80')"></div>
+      <div class="evento-overlay"></div>
+      <div class="evento-content">
+        <div class="evento-data">🍽 Eventos Privados</div>
+        <div class="evento-title">Reserva o<br>teu Evento</div>
+        <div class="evento-sub">Aniversários, corporativos e ocasiões especiais</div>
+        <div class="evento-price">Pedir Orçamento →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESPAÇOS -->
+<section class="espacos reveal" id="espacos">
+  <span class="eyebrow">Os nossos espaços</span>
+  <h2 class="section-title">Para cada momento,<br><em>o espaço certo.</em></h2>
+  <div class="espacos-grid">
+    <div class="espaco-card reveal">
+      <div class="espaco-num">01</div>
+      <div class="espaco-icon">🍽️</div>
+      <h3 class="espaco-title">Restaurante</h3>
+      <p class="espaco-desc">Ambiente elegante com iluminação quente, decoração sofisticada e cardápio variado. Perfeito para almoços, jantares e ocasiões especiais.</p>
+      <a href="https://wa.me/244932010625?text=Quero%20reservar%20mesa%20no%20restaurante." class="espaco-cta" target="_blank">Reservar →</a>
+    </div>
+    <div class="espaco-card reveal">
+      <div class="espaco-num">02</div>
+      <div class="espaco-icon">💨</div>
+      <h3 class="espaco-title">Bar & Shisha</h3>
+      <p class="espaco-desc">O lugar perfeito para descontrair. Drinks, Shisha premium de segunda a domingo e um ambiente jovem que convida a ficar.</p>
+      <a href="https://wa.me/244932010625?text=Quero%20saber%20mais%20sobre%20o%20bar%20e%20shisha." class="espaco-cta" target="_blank">Saber mais →</a>
+    </div>
+    <div class="espaco-card reveal">
+      <div class="espaco-num">03</div>
+      <div class="espaco-icon">🥐</div>
+      <h3 class="espaco-title">Café Gosto Único</h3>
+      <p class="espaco-desc">Visite-nos no mesmo ponto do restaurante. Café aromático, bolos frescos e snacks irresistíveis — o melhor pequeno-almoço de Morro Bento.</p>
+      <a href="https://wa.me/244932010625?text=Quero%20saber%20o%20horário%20do%20café." class="espaco-cta" target="_blank">Visitar →</a>
+    </div>
+  </div>
+</section>
+
+<!-- HORÁRIO -->
+<section class="horario reveal" id="horario">
+  <div class="reveal">
+    <span class="eyebrow">Sempre abertos</span>
+    <h2 class="section-title">Todos os dias<br><em>para si.</em></h2>
+    <div class="gold-line"></div>
+    <div class="horario-list">
+      <div class="horario-item"><div class="horario-day">Segunda — Sexta</div><div class="horario-time">08h — 23h</div></div>
+      <div class="horario-item"><div class="horario-day">Sábado</div><div class="horario-time">08h — 23h</div></div>
+      <div class="horario-item"><div class="horario-day">Domingo</div><div class="horario-time">08h — 23h</div></div>
+      <div class="horario-item"><div class="horario-day">💨 Shisha</div><div class="horario-time">Seg — Dom</div></div>
+      <div class="horario-item"><div class="horario-day">🎵 Buffet ao Vivo</div><div class="horario-time">Sábados 18h—23h</div></div>
+    </div>
+  </div>
+  <div class="reveal" style="position:relative">
+    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80" alt="Interior Gosto Único" class="horario-img">
+    <div class="horario-badge">
+      <div class="badge-open">Aberto</div>
+      <div class="badge-hours">7 dias</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="reserva">
+  <div class="cta-content reveal">
+    <span class="cta-script">Reserve já a sua mesa</span>
+    <h2 class="cta-title">A sua mesa<br><em>está à espera.</em></h2>
+    <p class="cta-sub">Não perca o seu lugar.<br>Reserve agora pelo WhatsApp — rápido, simples e sem complicações.</p>
+    <a href="https://wa.me/244932010625?text=Olá%20Gosto%20Único%2C%20gostaria%20de%20fazer%20uma%20reserva." class="btn-whatsapp" target="_blank">💬 Reservar pelo WhatsApp</a>
+    <p class="cta-note">· Respondemos em minutos · Morro Bento, Luanda · +244 932 010 625 ·</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo-script">Gosto Único</div>
+    <div class="footer-logo-main">Restaurante & Café</div>
+    <p class="footer-tagline">"Todos os sabores num único lugar."</p>
+  </div>
+  <div>
+    <div class="footer-col-title">Espaços</div>
+    <ul class="footer-links">
+      <li><a href="#espacos">Restaurante</a></li>
+      <li><a href="#shisha">Bar & Shisha</a></li>
+      <li><a href="#espacos">Café Gosto Único</a></li>
+      <li><a href="#eventos">Buffet ao Vivo</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="footer-col-title">Contacto</div>
+    <div class="footer-contact">
+      <div class="contact-item"><span>📍</span><span>Morro Bento, Rua da Universidade Metropolitana, Luanda</span></div>
+      <div class="contact-item"><span>📞</span><span>+244 932 010 625</span></div>
+      <div class="contact-item"><span>📷</span><span>@restaurante_gostounico</span></div>
+      <div class="contact-item"><span>🕐</span><span>Seg — Dom: 08h às 23h</span></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 Gosto Único Restaurante & Café — Todos os direitos reservados.</p>
+    <p class="footer-da">Desenvolvido por <a href="https://instagram.com/delcioantonio16" target="_blank">@delcioantonio</a></p>
+  </div>
+</footer>
+
+<script>
+  // Cursor
+  const cursor=document.getElementById('cursor'),ring=document.getElementById('ring');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px';});
+  (function animRing(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing);})();
+  document.querySelectorAll('a,button').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{cursor.style.width='16px';cursor.style.height='16px';ring.style.width='50px';ring.style.height='50px';});
+    el.addEventListener('mouseleave',()=>{cursor.style.width='8px';cursor.style.height='8px';ring.style.width='30px';ring.style.height='30px';});
+  });
+
+  // Nav scroll
+  window.addEventListener('scroll',()=>{document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60);});
+
+  // Reveal
+  const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
+</script>
+</body>
+</html>
